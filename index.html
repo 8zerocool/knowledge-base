@@ -1,0 +1,1517 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Wiki / Knowledge Base</title>
+  <meta name="description" content="A single-file personal wiki and knowledge base with markdown notes, local editing, search, theme toggle, and syntax-highlighted documentation." />
+  <meta property="og:title" content="Personal Wiki / Knowledge Base" />
+  <meta property="og:description" content="Single-file browser-based wiki with markdown rendering, editable notes, search, folders, and local persistence." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/themes/prism-tomorrow.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/prism.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-bash.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-json.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-yaml.min.js"></script>
+  <style>
+    :root,
+    [data-theme="light"] {
+      --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+      --text-sm: clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
+      --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+      --text-lg: clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
+      --text-xl: clamp(1.5rem, 1.2rem + 1.25vw, 2rem);
+      --space-1: 0.25rem;
+      --space-2: 0.5rem;
+      --space-3: 0.75rem;
+      --space-4: 1rem;
+      --space-5: 1.25rem;
+      --space-6: 1.5rem;
+      --space-8: 2rem;
+      --space-10: 2.5rem;
+      --space-12: 3rem;
+      --space-16: 4rem;
+      --radius-sm: 0.375rem;
+      --radius-md: 0.75rem;
+      --radius-lg: 1rem;
+      --radius-xl: 1.25rem;
+      --transition-interactive: 180ms cubic-bezier(0.16, 1, 0.3, 1);
+      --font-body: 'Satoshi', Inter, system-ui, sans-serif;
+      --font-display: 'Source Serif 4', Georgia, serif;
+      --color-bg: #f7f6f2;
+      --color-surface: #fbfbf9;
+      --color-surface-2: #f3f0ec;
+      --color-surface-offset: #ece9e3;
+      --color-surface-accent: color-mix(in oklch, #01696f 7%, #fbfbf9);
+      --color-border: #d4d1ca;
+      --color-divider: #dfdcd6;
+      --color-text: #28251d;
+      --color-text-muted: #69655d;
+      --color-text-faint: #8d8980;
+      --color-text-inverse: #f9f8f4;
+      --color-primary: #01696f;
+      --color-primary-hover: #0c4e54;
+      --color-primary-highlight: #dce9e8;
+      --color-success: #437a22;
+      --color-warning: #964219;
+      --shadow-sm: 0 1px 2px oklch(0.2 0.01 80 / 0.06);
+      --shadow-md: 0 8px 24px oklch(0.2 0.01 80 / 0.08);
+      --sidebar-width: 21rem;
+      --header-height: 4.25rem;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme]) {
+        --color-bg: #171614;
+        --color-surface: #1c1b19;
+        --color-surface-2: #22211f;
+        --color-surface-offset: #2a2926;
+        --color-surface-accent: color-mix(in oklch, #4f98a3 10%, #1c1b19);
+        --color-border: #393836;
+        --color-divider: #2a2926;
+        --color-text: #e2e0db;
+        --color-text-muted: #b2aea6;
+        --color-text-faint: #858179;
+        --color-text-inverse: #171614;
+        --color-primary: #4f98a3;
+        --color-primary-hover: #79b3bc;
+        --color-primary-highlight: #273436;
+        --color-success: #6daa45;
+        --color-warning: #fdab43;
+        --shadow-sm: 0 1px 2px oklch(0 0 0 / 0.24);
+        --shadow-md: 0 10px 30px oklch(0 0 0 / 0.32);
+      }
+    }
+
+    [data-theme="dark"] {
+      --color-bg: #171614;
+      --color-surface: #1c1b19;
+      --color-surface-2: #22211f;
+      --color-surface-offset: #2a2926;
+      --color-surface-accent: color-mix(in oklch, #4f98a3 10%, #1c1b19);
+      --color-border: #393836;
+      --color-divider: #2a2926;
+      --color-text: #e2e0db;
+      --color-text-muted: #b2aea6;
+      --color-text-faint: #858179;
+      --color-text-inverse: #171614;
+      --color-primary: #4f98a3;
+      --color-primary-hover: #79b3bc;
+      --color-primary-highlight: #273436;
+      --color-success: #6daa45;
+      --color-warning: #fdab43;
+      --shadow-sm: 0 1px 2px oklch(0 0 0 / 0.24);
+      --shadow-md: 0 10px 30px oklch(0 0 0 / 0.32);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+      -moz-text-size-adjust: none;
+      -webkit-text-size-adjust: none;
+      text-size-adjust: none;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+      scroll-behavior: smooth;
+    }
+    body {
+      min-height: 100dvh;
+      line-height: 1.6;
+      font-family: var(--font-body);
+      font-size: var(--text-base);
+      color: var(--color-text);
+      background: var(--color-bg);
+      overflow: hidden;
+    }
+    img, picture, video, canvas, svg { display: block; max-width: 100%; height: auto; }
+    input, button, textarea, select { font: inherit; color: inherit; }
+    h1, h2, h3, h4, h5, h6 { text-wrap: balance; line-height: 1.15; }
+    p, li { text-wrap: pretty; }
+    a, button, input, textarea, select {
+      transition: color var(--transition-interactive), background var(--transition-interactive), border-color var(--transition-interactive), box-shadow var(--transition-interactive), transform var(--transition-interactive);
+    }
+    button { cursor: pointer; background: none; border: none; }
+    :focus-visible {
+      outline: 2px solid var(--color-primary);
+      outline-offset: 3px;
+      border-radius: var(--radius-sm);
+    }
+    ::selection { background: color-mix(in oklch, var(--color-primary) 22%, transparent); }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border-width: 0;
+    }
+    .skip-link {
+      position: absolute; left: var(--space-4); top: -3rem; background: var(--color-primary); color: var(--color-text-inverse);
+      padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); z-index: 50; text-decoration: none;
+    }
+    .skip-link:focus { top: var(--space-4); }
+
+    .app-shell {
+      display: grid;
+      grid-template-columns: var(--sidebar-width) 1fr;
+      height: 100dvh;
+    }
+
+    .sidebar {
+      background: linear-gradient(180deg, var(--color-surface), var(--color-surface-2));
+      border-right: 1px solid color-mix(in oklch, var(--color-text) 12%, transparent);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      min-width: 0;
+    }
+
+    .sidebar-header {
+      padding: var(--space-5);
+      border-bottom: 1px solid var(--color-divider);
+      display: grid;
+      gap: var(--space-4);
+      background: color-mix(in oklch, var(--color-surface) 76%, var(--color-bg));
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 2.5rem;
+      height: 2.5rem;
+      padding: 0.45rem;
+      border-radius: 0.85rem;
+      background: var(--color-surface-accent);
+      color: var(--color-primary);
+      box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--color-primary) 18%, transparent);
+      flex: 0 0 auto;
+    }
+
+    .brand-copy strong {
+      display: block;
+      font-size: var(--text-sm);
+      letter-spacing: 0.01em;
+    }
+
+    .brand-copy span {
+      display: block;
+      color: var(--color-text-muted);
+      font-size: var(--text-xs);
+    }
+
+    .icon-button,
+    .action-button,
+    .nav-item,
+    .editor-button,
+    .save-button,
+    .cancel-button,
+    .mobile-menu-button {
+      min-height: 44px;
+    }
+
+    .icon-button,
+    .mobile-menu-button {
+      width: 44px;
+      height: 44px;
+      display: inline-grid;
+      place-items: center;
+      border-radius: var(--radius-md);
+      border: 1px solid color-mix(in oklch, var(--color-text) 10%, transparent);
+      background: var(--color-surface);
+    }
+
+    .icon-button:hover,
+    .mobile-menu-button:hover {
+      background: var(--color-surface-accent);
+      border-color: color-mix(in oklch, var(--color-primary) 28%, transparent);
+    }
+
+    .search-wrap {
+      position: relative;
+    }
+
+    .search-wrap svg {
+      position: absolute;
+      left: var(--space-3);
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--color-text-faint);
+      width: 1rem;
+      height: 1rem;
+      pointer-events: none;
+    }
+
+    .search-input,
+    .title-input,
+    .folder-input,
+    .editor-textarea {
+      width: 100%;
+      border: 1px solid color-mix(in oklch, var(--color-text) 12%, transparent);
+      border-radius: var(--radius-md);
+      background: var(--color-surface);
+      color: var(--color-text);
+    }
+
+    .search-input {
+      padding: 0.8rem 0.9rem 0.8rem 2.5rem;
+      font-size: var(--text-sm);
+    }
+
+    .search-input::placeholder,
+    .title-input::placeholder,
+    .folder-input::placeholder,
+    .editor-textarea::placeholder {
+      color: var(--color-text-faint);
+    }
+
+    .search-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-3);
+      color: var(--color-text-muted);
+      font-size: var(--text-xs);
+    }
+
+    .sidebar-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: var(--space-4);
+      overscroll-behavior: contain;
+    }
+
+    .folder-section {
+      display: grid;
+      gap: var(--space-2);
+      margin-bottom: var(--space-5);
+    }
+
+    .folder-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-2);
+      color: var(--color-text-muted);
+      font-size: var(--text-xs);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0 var(--space-2);
+    }
+
+    .folder-count {
+      background: var(--color-surface-offset);
+      border-radius: var(--radius-full);
+      padding: 0.15rem 0.5rem;
+      font-size: var(--text-xs);
+      color: var(--color-text-muted);
+    }
+
+    .nav-list {
+      display: grid;
+      gap: var(--space-2);
+    }
+
+    .nav-item {
+      width: 100%;
+      text-align: left;
+      display: grid;
+      gap: 0.18rem;
+      padding: 0.8rem 0.95rem;
+      border-radius: var(--radius-md);
+      background: transparent;
+      border: 1px solid transparent;
+    }
+
+    .nav-item:hover {
+      background: color-mix(in oklch, var(--color-primary) 5%, var(--color-surface));
+      border-color: color-mix(in oklch, var(--color-primary) 14%, transparent);
+      transform: translateY(-1px);
+    }
+
+    .nav-item.active {
+      background: var(--color-surface-accent);
+      border-color: color-mix(in oklch, var(--color-primary) 24%, transparent);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-title {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--color-text);
+    }
+
+    .nav-description {
+      font-size: var(--text-xs);
+      color: var(--color-text-muted);
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      -webkit-line-clamp: 2;
+    }
+
+    .sidebar-footer {
+      padding: var(--space-4);
+      border-top: 1px solid var(--color-divider);
+      background: color-mix(in oklch, var(--color-surface) 80%, var(--color-bg));
+      display: flex;
+      gap: var(--space-3);
+      flex-wrap: wrap;
+    }
+
+    .action-button,
+    .save-button,
+    .cancel-button,
+    .editor-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      padding: 0.8rem 1rem;
+      border-radius: var(--radius-md);
+      border: 1px solid color-mix(in oklch, var(--color-text) 12%, transparent);
+      font-size: var(--text-sm);
+      font-weight: 600;
+    }
+
+    .action-button.primary,
+    .save-button {
+      background: var(--color-primary);
+      color: var(--color-text-inverse);
+      border-color: var(--color-primary);
+    }
+
+    .action-button.primary:hover,
+    .save-button:hover {
+      background: var(--color-primary-hover);
+      border-color: var(--color-primary-hover);
+    }
+
+    .action-button.secondary,
+    .cancel-button,
+    .editor-button {
+      background: var(--color-surface);
+      color: var(--color-text);
+    }
+
+    .action-button.secondary:hover,
+    .cancel-button:hover,
+    .editor-button:hover {
+      background: var(--color-surface-accent);
+    }
+
+    .main-panel {
+      min-width: 0;
+      display: grid;
+      grid-template-rows: auto 1fr;
+      overflow: hidden;
+    }
+
+    .topbar {
+      min-height: var(--header-height);
+      border-bottom: 1px solid var(--color-divider);
+      background: color-mix(in oklch, var(--color-bg) 88%, var(--color-surface));
+      backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+      padding: var(--space-4) var(--space-5);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .topbar-left,
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      min-width: 0;
+    }
+
+    .page-kicker {
+      font-size: var(--text-xs);
+      color: var(--color-text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .page-title-wrap h1 {
+      font-size: var(--text-lg);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .page-title-wrap p {
+      color: var(--color-text-muted);
+      font-size: var(--text-sm);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 38ch;
+    }
+
+    .content-scroll {
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: clamp(var(--space-4), 3vw, var(--space-8));
+    }
+
+    .reading-shell {
+      max-width: 78rem;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 19rem;
+      gap: var(--space-6);
+      align-items: start;
+    }
+
+    .article-panel,
+    .meta-panel,
+    .editor-panel {
+      background: var(--color-surface);
+      border: 1px solid color-mix(in oklch, var(--color-text) 10%, transparent);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .article-panel {
+      overflow: hidden;
+    }
+
+    .article-hero {
+      padding: clamp(var(--space-5), 4vw, var(--space-8));
+      border-bottom: 1px solid var(--color-divider);
+      background: linear-gradient(135deg, color-mix(in oklch, var(--color-primary) 7%, var(--color-surface)), var(--color-surface));
+      display: grid;
+      gap: var(--space-3);
+    }
+
+    .article-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-1);
+      padding: 0.25rem 0.6rem;
+      border-radius: var(--radius-full);
+      background: color-mix(in oklch, var(--color-primary) 12%, var(--color-surface));
+      color: var(--color-primary);
+      font-size: var(--text-xs);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .article-hero h2 {
+      font-size: var(--text-xl);
+      font-family: var(--font-display);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      max-width: 18ch;
+    }
+
+    .article-hero p {
+      color: var(--color-text-muted);
+      max-width: 60ch;
+    }
+
+    .article-content {
+      padding: clamp(var(--space-5), 4vw, var(--space-8));
+      content-visibility: auto;
+    }
+
+    .article-content > * + * { margin-top: var(--space-4); }
+    .article-content h1,
+    .article-content h2,
+    .article-content h3 {
+      font-family: var(--font-display);
+      letter-spacing: -0.02em;
+      margin-top: var(--space-8);
+      margin-bottom: var(--space-3);
+    }
+    .article-content h1 { font-size: var(--text-xl); }
+    .article-content h2 { font-size: var(--text-lg); }
+    .article-content h3 { font-size: 1.2rem; }
+    .article-content p,
+    .article-content li,
+    .article-content blockquote {
+      max-width: 72ch;
+    }
+    .article-content ul,
+    .article-content ol {
+      padding-left: 1.3rem;
+      display: grid;
+      gap: var(--space-2);
+    }
+    .article-content a {
+      color: var(--color-primary);
+      text-underline-offset: 0.18em;
+    }
+    .article-content blockquote {
+      padding: var(--space-4) var(--space-5);
+      border-left: 3px solid color-mix(in oklch, var(--color-primary) 36%, transparent);
+      background: color-mix(in oklch, var(--color-primary) 5%, var(--color-surface-2));
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      color: var(--color-text-muted);
+    }
+    .article-content table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-block: var(--space-5);
+      display: block;
+      overflow-x: auto;
+    }
+    .article-content th,
+    .article-content td {
+      border: 1px solid var(--color-divider);
+      padding: 0.8rem 0.9rem;
+      text-align: left;
+      vertical-align: top;
+      min-width: 9rem;
+    }
+    .article-content th {
+      background: var(--color-surface-2);
+      font-size: var(--text-sm);
+    }
+    .article-content :not(pre) > code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      background: color-mix(in oklch, var(--color-primary) 8%, var(--color-surface-2));
+      padding: 0.15rem 0.4rem;
+      border-radius: 0.4rem;
+      font-size: 0.95em;
+    }
+    .article-content pre[class*="language-"] {
+      border-radius: var(--radius-lg);
+      padding: var(--space-4);
+      box-shadow: inset 0 0 0 1px color-mix(in oklch, white 8%, transparent);
+      overflow-x: auto;
+    }
+    .article-content hr {
+      border: 0;
+      border-top: 1px solid var(--color-divider);
+      margin-block: var(--space-6);
+    }
+
+    .meta-panel {
+      position: sticky;
+      top: calc(var(--space-4));
+      padding: var(--space-5);
+      display: grid;
+      gap: var(--space-5);
+    }
+
+    .meta-block {
+      display: grid;
+      gap: var(--space-2);
+    }
+
+    .meta-label {
+      font-size: var(--text-xs);
+      color: var(--color-text-muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .meta-value {
+      font-size: var(--text-sm);
+      color: var(--color-text);
+    }
+
+    .meta-list {
+      display: grid;
+      gap: var(--space-2);
+      list-style: none;
+    }
+
+    .meta-list li {
+      padding: 0.7rem 0.85rem;
+      background: var(--color-surface-2);
+      border-radius: var(--radius-md);
+      border: 1px solid color-mix(in oklch, var(--color-text) 8%, transparent);
+      font-size: var(--text-sm);
+    }
+
+    .empty-state {
+      min-height: 50vh;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: var(--space-8);
+    }
+
+    .empty-card {
+      max-width: 34rem;
+      padding: var(--space-8);
+      background: var(--color-surface);
+      border: 1px solid color-mix(in oklch, var(--color-text) 10%, transparent);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      gap: var(--space-4);
+    }
+
+    .empty-card h2 {
+      font-size: var(--text-xl);
+      font-family: var(--font-display);
+    }
+
+    .empty-card p {
+      color: var(--color-text-muted);
+      max-width: 40ch;
+      margin: 0 auto;
+    }
+
+    .editor-panel {
+      padding: var(--space-5);
+      display: none;
+      gap: var(--space-4);
+    }
+
+    .editor-panel.active {
+      display: grid;
+    }
+
+    .editor-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-4);
+    }
+
+    .field-group {
+      display: grid;
+      gap: var(--space-2);
+    }
+
+    .field-group label {
+      font-size: var(--text-xs);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-text-muted);
+      font-weight: 700;
+    }
+
+    .title-input,
+    .folder-input {
+      padding: 0.8rem 0.9rem;
+      background: var(--color-surface-2);
+    }
+
+    .editor-textarea {
+      min-height: 24rem;
+      resize: vertical;
+      padding: 1rem;
+      background: var(--color-surface-2);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .editor-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding: 0.45rem 0.7rem;
+      border-radius: var(--radius-full);
+      background: color-mix(in oklch, var(--color-success) 12%, var(--color-surface));
+      color: var(--color-success);
+      font-size: var(--text-xs);
+      font-weight: 700;
+    }
+
+    .status-pill.warning {
+      background: color-mix(in oklch, var(--color-warning) 14%, var(--color-surface));
+      color: var(--color-warning);
+    }
+
+    .mobile-menu-button { display: none; }
+    .hidden { display: none !important; }
+
+    @media (max-width: 1080px) {
+      .reading-shell {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .meta-panel {
+        position: static;
+      }
+    }
+
+    @media (max-width: 860px) {
+      body { overflow: auto; }
+      .app-shell {
+        grid-template-columns: 1fr;
+        height: auto;
+        min-height: 100dvh;
+      }
+      .sidebar {
+        position: fixed;
+        inset: 0 auto 0 0;
+        width: min(88vw, 22rem);
+        z-index: 30;
+        transform: translateX(-100%);
+        transition: transform var(--transition-interactive);
+        box-shadow: var(--shadow-md);
+      }
+      .sidebar.open {
+        transform: translateX(0);
+      }
+      .sidebar-backdrop {
+        position: fixed;
+        inset: 0;
+        background: oklch(0 0 0 / 0.48);
+        z-index: 20;
+      }
+      .mobile-menu-button { display: inline-grid; }
+      .topbar {
+        padding-inline: var(--space-4);
+      }
+      .page-title-wrap p {
+        max-width: 22ch;
+      }
+      .content-scroll {
+        overflow: visible;
+        padding: var(--space-4);
+      }
+      .editor-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Wiki navigation">
+      <div class="sidebar-header">
+        <div class="brand-row">
+          <div class="brand">
+            <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-label="Wiki logo">
+              <path d="M14 18.5C14 14.9101 16.9101 12 20.5 12H43.5C47.0899 12 50 14.9101 50 18.5V45.5C50 49.0899 47.0899 52 43.5 52H20.5C16.9101 52 14 49.0899 14 45.5V18.5Z" stroke="currentColor" stroke-width="3"/>
+              <path d="M22 22H42" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+              <path d="M22 32H42" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+              <path d="M22 42H33" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+            <div class="brand-copy">
+              <strong>Personal Wiki</strong>
+              <span>Offline-friendly note hub</span>
+            </div>
+          </div>
+          <button class="icon-button" type="button" id="themeToggle" aria-label="Toggle dark mode" title="Toggle theme">
+            <span aria-hidden="true">◐</span>
+          </button>
+        </div>
+
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+          <label class="sr-only" for="searchInput">Search pages</label>
+          <input id="searchInput" class="search-input" type="search" placeholder="Search pages, folders, commands..." autocomplete="off" />
+        </div>
+
+        <div class="search-meta">
+          <span id="resultCount">0 notes</span>
+          <span>Cmd/Ctrl + K focuses search</span>
+        </div>
+      </div>
+
+      <div class="sidebar-body" id="navContainer"></div>
+
+      <div class="sidebar-footer">
+        <button class="action-button primary" type="button" id="newNoteButton">New note</button>
+        <button class="action-button secondary" type="button" id="resetButton">Reset sample data</button>
+      </div>
+    </aside>
+
+    <div class="main-panel">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-button" type="button" id="mobileMenuButton" aria-label="Open navigation">☰</button>
+          <div class="page-title-wrap">
+            <div class="page-kicker" id="pageFolder">Knowledge Base</div>
+            <h1 id="pageTitle">Loading…</h1>
+            <p id="pageSummary">Select a note from the sidebar.</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button class="editor-button" type="button" id="editButton">Edit note</button>
+          <button class="editor-button" type="button" id="previewButton">Preview</button>
+        </div>
+      </header>
+
+      <main class="content-scroll" id="main-content" tabindex="-1">
+        <section class="editor-panel" id="editorPanel" aria-label="Note editor">
+          <div class="editor-grid">
+            <div class="field-group">
+              <label for="titleInput">Note title</label>
+              <input id="titleInput" class="title-input" type="text" placeholder="For example: Router Recovery" />
+            </div>
+            <div class="field-group">
+              <label for="folderInput">Folder</label>
+              <input id="folderInput" class="folder-input" type="text" placeholder="For example: Infrastructure" />
+            </div>
+          </div>
+          <div class="field-group">
+            <label for="editorTextarea">Markdown content</label>
+            <textarea id="editorTextarea" class="editor-textarea" spellcheck="false" placeholder="# New note\n\nWrite your instructions here."></textarea>
+          </div>
+          <div class="editor-actions">
+            <button class="save-button" type="button" id="saveButton">Save note</button>
+            <button class="cancel-button" type="button" id="cancelButton">Cancel</button>
+            <span class="status-pill warning">Saved in your browser via localStorage</span>
+          </div>
+        </section>
+
+        <div class="reading-shell" id="readingShell">
+          <article class="article-panel" aria-live="polite">
+            <div class="article-hero">
+              <div class="article-badges">
+                <span class="badge" id="heroFolderBadge">Folder</span>
+                <span class="badge" id="heroStatusBadge">Ready</span>
+              </div>
+              <h2 id="heroTitle">Loading note</h2>
+              <p id="heroDescription">Your selected article will render here with Markdown and syntax highlighting.</p>
+            </div>
+            <div class="article-content" id="articleContent"></div>
+          </article>
+
+          <aside class="meta-panel" aria-label="Article details">
+            <div class="meta-block">
+              <div class="meta-label">Storage</div>
+              <div class="meta-value">Edits persist locally in this browser.</div>
+            </div>
+            <div class="meta-block">
+              <div class="meta-label">Quick tips</div>
+              <ul class="meta-list">
+                <li>Use Markdown headings to build clear runbooks.</li>
+                <li>Add fenced code blocks with <code>bash</code>, <code>json</code>, or <code>yaml</code>.</li>
+                <li>Use folders to group recovery, finance, and account notes.</li>
+              </ul>
+            </div>
+            <div class="meta-block">
+              <div class="meta-label">Current note</div>
+              <div class="meta-value" id="noteStats">0 words</div>
+            </div>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'personalWikiData.v1';
+    const THEME_KEY = 'personalWikiTheme';
+
+    const defaultWiki = {
+      notes: [
+        {
+          id: 'getting-started',
+          title: 'Getting Started',
+          folder: 'Welcome',
+          summary: 'How the single-file wiki works, how to add notes, and how local saving behaves.',
+          updatedAt: '2026-04-09T15:09:00Z',
+          content: `# Getting Started
+
+Welcome to your **Personal Wiki / Knowledge Base**. This file is built to behave like a compact browser-based documentation app.
+
+## What is already included
+
+- A fixed navigation sidebar with folders.
+- A Markdown-powered reading area using Marked.js.
+- Prism syntax highlighting for terminal and config snippets.
+- A quick search box for instant filtering.
+- Browser saving using \`localStorage\`.
+- A built-in editor so you can maintain your "Hit by a Bus" instructions directly in the page.
+
+## How notes are stored
+
+This wiki loads starter notes from a JavaScript object named \`defaultWiki\`. After that, your saved version is written to \`localStorage\`, so edits stay in this browser.
+
+## How to add a new note
+
+1. Click **New note** in the sidebar.
+2. Enter a title and folder name.
+3. Write your content in Markdown.
+4. Click **Save note**.
+
+## How to edit the starter data in code
+
+If you prefer editing the source file directly, open the \`defaultWiki.notes\` array and add another object in this format:
+
+\`\`\`json
+{
+  "id": "my-note-id",
+  "title": "My New Note",
+  "folder": "Operations",
+  "summary": "One-line description for search results.",
+  "updatedAt": "2026-04-09T15:09:00Z",
+  "content": "# My New Note\\n\\nWrite markdown here."
+}
+\`\`\`
+
+## Markdown example
+
+Use fenced code blocks for commands you may need under pressure:
+
+\`\`\`bash
+ssh admin@192.168.1.10
+sudo systemctl restart nginx
+docker compose ps
+\`\`\`
+
+## Suggested folders
+
+- Welcome
+- Home Lab
+- Accounts
+- Bills
+- Insurance
+- Estate
+- Emergency
+- Servers
+
+## Good note-writing habits
+
+- Put the most critical action at the top.
+- Include exact usernames, hostnames, and service names.
+- Add verification steps after every risky command.
+- Keep one note per topic so search remains clean.
+
+> Treat each note like instructions for a calm but non-technical person who may need to act quickly.`
+        },
+        {
+          id: 'hit-by-a-bus-checklist',
+          title: 'Hit by a Bus Checklist',
+          folder: 'Emergency',
+          summary: 'A practical first-response checklist for digital, household, and financial continuity.',
+          updatedAt: '2026-04-09T15:09:00Z',
+          content: `# Hit by a Bus Checklist
+
+This page is a master handoff note for the person helping manage my affairs.
+
+## Immediate priorities
+
+1. Confirm where my password manager emergency access is documented.
+2. Secure my phone, laptop, and hardware keys.
+3. Notify family and any named emergency contacts.
+4. Review the account inventory note before logging into services.
+
+## Device access
+
+- Main laptop: stored in office desk, top drawer.
+- Recovery USB: labelled **Vault Recovery**.
+- Authenticator backup codes: printout stored with estate documents.
+
+## Accounts to review first
+
+| Area | Priority | Notes |
+| --- | --- | --- |
+| Email | Critical | Reset path for most other services. |
+| Banking | Critical | Confirm auto-pay and fraud alerts. |
+| Domain registrar | High | Prevent domain expiration. |
+| Hosting / VPS | High | Keep websites and backups online. |
+| Insurance | Medium | Review claim and beneficiary details. |
+
+## Verification rule
+
+Before changing anything important, take screenshots and write down what was changed, when, and why.`
+        },
+        {
+          id: 'home-network-runbook',
+          title: 'Home Network Runbook',
+          folder: 'Home Lab',
+          summary: 'Router, Docker, SSH, DNS, and verification commands for restoring the home network.',
+          updatedAt: '2026-04-09T15:09:00Z',
+          content: `# Home Network Runbook
+
+Use this note when internet, local DNS, or self-hosted services stop working.
+
+## Core systems
+
+- Router: \`192.168.1.1\`
+- Proxmox host: \`192.168.1.20\`
+- Docker VM: \`192.168.1.30\`
+- NAS: \`192.168.1.40\`
+
+## SSH in
+
+\`\`\`bash
+ssh admin@192.168.1.20
+ssh docker@192.168.1.30
+ssh nasadmin@192.168.1.40
+\`\`\`
+
+## Docker checks
+
+\`\`\`bash
+cd /srv/stack/main
+docker compose ps
+docker compose logs --tail=100
+docker compose restart
+\`\`\`
+
+## DNS checks
+
+\`\`\`bash
+dig example.internal @192.168.1.1
+nslookup media.internal 192.168.1.1
+ping 192.168.1.1
+\`\`\`
+
+## Quick recovery order
+
+1. Confirm power and cabling.
+2. Confirm router is reachable.
+3. Confirm internet upstream is restored.
+4. Confirm DNS resolver answers queries.
+5. Confirm containers are healthy.
+6. Confirm reverse proxy serves pages.
+
+## Success check
+
+Open the dashboard URLs and verify login pages load normally.`
+        },
+        {
+          id: 'account-inventory',
+          title: 'Account Inventory',
+          folder: 'Accounts',
+          summary: 'Which systems matter most, where they live, and what to verify first.',
+          updatedAt: '2026-04-09T15:09:00Z',
+          content: `# Account Inventory
+
+This is not a password list. It is an operational map.
+
+## Primary categories
+
+- Identity: main email, backup email, phone carrier, password manager.
+- Money: banks, credit cards, tax portal, payment processors.
+- Infrastructure: registrar, hosting, DNS, backups, Git providers.
+- Household: utilities, insurance, mortgage or rent, subscriptions.
+
+## For each account, record
+
+- Service name.
+- Why it matters.
+- Where recovery information is stored.
+- Whether there are recurring charges.
+- Who should be contacted if something goes wrong.
+
+## Template
+
+\`\`\`markdown
+### Service Name
+- Purpose:
+- URL:
+- Recovery path:
+- Billing date:
+- Notes:
+\`\`\`
+
+## Advice
+
+Keep sensitive secrets in a password manager, but keep the route to that password manager documented here.`
+        }
+      ]
+    };
+
+    const els = {
+      navContainer: document.getElementById('navContainer'),
+      articleContent: document.getElementById('articleContent'),
+      pageTitle: document.getElementById('pageTitle'),
+      pageSummary: document.getElementById('pageSummary'),
+      pageFolder: document.getElementById('pageFolder'),
+      heroFolderBadge: document.getElementById('heroFolderBadge'),
+      heroStatusBadge: document.getElementById('heroStatusBadge'),
+      heroTitle: document.getElementById('heroTitle'),
+      heroDescription: document.getElementById('heroDescription'),
+      noteStats: document.getElementById('noteStats'),
+      resultCount: document.getElementById('resultCount'),
+      searchInput: document.getElementById('searchInput'),
+      themeToggle: document.getElementById('themeToggle'),
+      editButton: document.getElementById('editButton'),
+      previewButton: document.getElementById('previewButton'),
+      editorPanel: document.getElementById('editorPanel'),
+      titleInput: document.getElementById('titleInput'),
+      folderInput: document.getElementById('folderInput'),
+      editorTextarea: document.getElementById('editorTextarea'),
+      saveButton: document.getElementById('saveButton'),
+      cancelButton: document.getElementById('cancelButton'),
+      newNoteButton: document.getElementById('newNoteButton'),
+      resetButton: document.getElementById('resetButton'),
+      readingShell: document.getElementById('readingShell'),
+      sidebar: document.getElementById('sidebar'),
+      mobileMenuButton: document.getElementById('mobileMenuButton')
+    };
+
+    const state = {
+      wiki: loadWiki(),
+      search: '',
+      currentId: null,
+      editingId: null,
+      isEditorOpen: false
+    };
+
+    function loadWiki() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (!saved) return structuredClone(defaultWiki);
+        const parsed = JSON.parse(saved);
+        if (!parsed || !Array.isArray(parsed.notes)) throw new Error('Invalid data');
+        return parsed;
+      } catch (error) {
+        return structuredClone(defaultWiki);
+      }
+    }
+
+    function saveWiki() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state.wiki));
+    }
+
+    function normalize(text) {
+      return (text || '').toLowerCase();
+    }
+
+    function getFilteredNotes() {
+      const term = normalize(state.search).trim();
+      const notes = [...state.wiki.notes].sort((a, b) => a.folder.localeCompare(b.folder) || a.title.localeCompare(b.title));
+      if (!term) return notes;
+      return notes.filter(note => [note.title, note.folder, note.summary, note.content].some(value => normalize(value).includes(term)));
+    }
+
+    function groupNotes(notes) {
+      return notes.reduce((acc, note) => {
+        if (!acc[note.folder]) acc[note.folder] = [];
+        acc[note.folder].push(note);
+        return acc;
+      }, {});
+    }
+
+    function renderSidebar() {
+      const notes = getFilteredNotes();
+      const grouped = groupNotes(notes);
+      const folderNames = Object.keys(grouped).sort((a, b) => a.localeCompare(b));
+      els.resultCount.textContent = `${notes.length} note${notes.length === 1 ? '' : 's'}`;
+
+      if (!folderNames.length) {
+        els.navContainer.innerHTML = `
+          <div class="empty-state" style="min-height: 18rem; padding: 0;">
+            <div class="empty-card" style="padding: 1.5rem; max-width: 100%;">
+              <h2 style="font-size: 1.5rem;">No matching notes</h2>
+              <p>Try a different search term or create a new note.</p>
+            </div>
+          </div>`;
+        return;
+      }
+
+      els.navContainer.innerHTML = folderNames.map(folder => {
+        const items = grouped[folder].map(note => `
+          <button class="nav-item ${note.id === state.currentId ? 'active' : ''}" type="button" data-note-id="${escapeHtml(note.id)}">
+            <span class="nav-title">${escapeHtml(note.title)}</span>
+            <span class="nav-description">${escapeHtml(note.summary || 'No summary yet.')}</span>
+          </button>`).join('');
+
+        return `
+          <section class="folder-section">
+            <div class="folder-heading">
+              <span>${escapeHtml(folder)}</span>
+              <span class="folder-count">${grouped[folder].length}</span>
+            </div>
+            <div class="nav-list">${items}</div>
+          </section>`;
+      }).join('');
+
+      els.navContainer.querySelectorAll('[data-note-id]').forEach(button => {
+        button.addEventListener('click', () => {
+          const id = button.getAttribute('data-note-id');
+          openNote(id);
+          closeMobileSidebar();
+        });
+      });
+    }
+
+    function getCurrentNote() {
+      return state.wiki.notes.find(note => note.id === state.currentId) || null;
+    }
+
+    function getNoteWordCount(content) {
+      return (content || '').trim().split(/\s+/).filter(Boolean).length;
+    }
+
+    function formatDate(isoString) {
+      try {
+        return new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(isoString));
+      } catch {
+        return 'Unknown date';
+      }
+    }
+
+    function renderArticle() {
+      const note = getCurrentNote();
+      if (!note) {
+        els.pageTitle.textContent = 'No note selected';
+        els.pageSummary.textContent = 'Choose a note from the sidebar or create a new one.';
+        els.pageFolder.textContent = 'Knowledge Base';
+        els.heroFolderBadge.textContent = 'Empty';
+        els.heroStatusBadge.textContent = 'Waiting';
+        els.heroTitle.textContent = 'Choose a note';
+        els.heroDescription.textContent = 'The reading area will update without reloading the page.';
+        els.articleContent.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-card">
+              <h2>Nothing selected yet</h2>
+              <p>Pick a page from the left sidebar, or press New note to create a fresh guide.</p>
+            </div>
+          </div>`;
+        els.noteStats.textContent = '0 words';
+        return;
+      }
+
+      const renderer = window.marked;
+      const html = renderer.parse(note.content || '');
+      els.pageTitle.textContent = note.title;
+      els.pageSummary.textContent = note.summary || 'No summary provided.';
+      els.pageFolder.textContent = note.folder;
+      els.heroFolderBadge.textContent = note.folder;
+      els.heroStatusBadge.textContent = 'Updated ' + formatDate(note.updatedAt);
+      els.heroTitle.textContent = note.title;
+      els.heroDescription.textContent = note.summary || 'Markdown note';
+      els.articleContent.innerHTML = html;
+      els.noteStats.textContent = `${getNoteWordCount(note.content)} words • Updated ${formatDate(note.updatedAt)}`;
+
+      els.articleContent.querySelectorAll('a[href^="http"]').forEach(link => {
+        link.setAttribute('target', '_blank');
+        link.setAttribute('rel', 'noopener noreferrer');
+      });
+
+      if (window.Prism) Prism.highlightAllUnder(els.articleContent);
+      document.title = `${note.title} · Personal Wiki`;
+    }
+
+    function openNote(id) {
+      state.currentId = id;
+      state.isEditorOpen = false;
+      state.editingId = null;
+      syncEditorVisibility();
+      renderSidebar();
+      renderArticle();
+      location.hash = encodeURIComponent(id);
+    }
+
+    function syncEditorVisibility() {
+      els.editorPanel.classList.toggle('active', state.isEditorOpen);
+      els.readingShell.classList.toggle('hidden', state.isEditorOpen);
+      els.editButton.textContent = state.isEditorOpen ? 'Editing…' : 'Edit note';
+      els.previewButton.textContent = state.isEditorOpen ? 'Back to preview' : 'Preview';
+    }
+
+    function openEditor(note = null) {
+      state.isEditorOpen = true;
+      state.editingId = note?.id || null;
+      els.titleInput.value = note?.title || '';
+      els.folderInput.value = note?.folder || '';
+      els.editorTextarea.value = note?.content || '# New note\n\nDescribe the steps someone should follow.';
+      syncEditorVisibility();
+      els.titleInput.focus();
+    }
+
+    function closeEditor() {
+      state.isEditorOpen = false;
+      state.editingId = null;
+      syncEditorVisibility();
+    }
+
+    function slugify(value) {
+      return value.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') || `note-${Date.now()}`;
+    }
+
+    function buildSummary(markdown) {
+      const plain = markdown.replace(/[#>*_`\-]/g, ' ').replace(/\s+/g, ' ').trim();
+      return plain.slice(0, 120) + (plain.length > 120 ? '…' : '');
+    }
+
+    function saveCurrentNote() {
+      const title = els.titleInput.value.trim();
+      const folder = els.folderInput.value.trim();
+      const content = els.editorTextarea.value.trim();
+      if (!title || !folder || !content) {
+        alert('Title, folder, and content are required.');
+        return;
+      }
+      const existing = state.wiki.notes.find(note => note.id === state.editingId);
+      const id = existing?.id || slugify(title);
+      const payload = {
+        id,
+        title,
+        folder,
+        content,
+        summary: buildSummary(content),
+        updatedAt: new Date().toISOString()
+      };
+
+      if (existing) {
+        Object.assign(existing, payload);
+      } else {
+        state.wiki.notes.unshift(payload);
+      }
+
+      saveWiki();
+      closeEditor();
+      openNote(id);
+    }
+
+    function resetData() {
+      const ok = confirm('Reset your wiki back to the starter sample notes? This removes local edits in this browser.');
+      if (!ok) return;
+      state.wiki = structuredClone(defaultWiki);
+      saveWiki();
+      state.search = '';
+      els.searchInput.value = '';
+      const first = state.wiki.notes[0]?.id || null;
+      openNote(first);
+      renderSidebar();
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem(THEME_KEY, theme);
+      els.themeToggle.innerHTML = theme === 'dark' ? '<span aria-hidden="true">☀</span>' : '<span aria-hidden="true">☾</span>';
+      els.themeToggle.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+    }
+
+    function initializeTheme() {
+      const savedTheme = localStorage.getItem(THEME_KEY);
+      const preferred = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      applyTheme(savedTheme || preferred);
+    }
+
+    function escapeHtml(value) {
+      return String(value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function closeMobileSidebar() {
+      els.sidebar.classList.remove('open');
+      const backdrop = document.querySelector('.sidebar-backdrop');
+      if (backdrop) backdrop.remove();
+    }
+
+    function openMobileSidebar() {
+      if (window.innerWidth > 860) return;
+      els.sidebar.classList.add('open');
+      const backdrop = document.createElement('button');
+      backdrop.className = 'sidebar-backdrop';
+      backdrop.setAttribute('aria-label', 'Close navigation');
+      backdrop.addEventListener('click', closeMobileSidebar, { once: true });
+      document.body.appendChild(backdrop);
+    }
+
+    function hydrateFromHash() {
+      const id = decodeURIComponent(location.hash.replace(/^#/, '') || '');
+      if (id && state.wiki.notes.some(note => note.id === id)) {
+        state.currentId = id;
+      } else {
+        state.currentId = state.wiki.notes[0]?.id || null;
+      }
+    }
+
+    function bindEvents() {
+      els.searchInput.addEventListener('input', event => {
+        state.search = event.target.value;
+        renderSidebar();
+      });
+
+      els.themeToggle.addEventListener('click', () => {
+        const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+        applyTheme(current === 'dark' ? 'light' : 'dark');
+      });
+
+      els.editButton.addEventListener('click', () => {
+        const note = getCurrentNote();
+        if (note) openEditor(note);
+      });
+
+      els.previewButton.addEventListener('click', () => {
+        if (state.isEditorOpen) closeEditor();
+      });
+
+      els.newNoteButton.addEventListener('click', () => openEditor());
+      els.cancelButton.addEventListener('click', closeEditor);
+      els.saveButton.addEventListener('click', saveCurrentNote);
+      els.resetButton.addEventListener('click', resetData);
+      els.mobileMenuButton.addEventListener('click', openMobileSidebar);
+
+      window.addEventListener('hashchange', () => {
+        hydrateFromHash();
+        renderSidebar();
+        renderArticle();
+      });
+
+      window.addEventListener('keydown', event => {
+        if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+          event.preventDefault();
+          els.searchInput.focus();
+          els.searchInput.select();
+        }
+        if (event.key === 'Escape') {
+          closeMobileSidebar();
+        }
+      });
+    }
+
+    function init() {
+      if (window.marked) {
+        marked.setOptions({
+          breaks: false,
+          gfm: true,
+          headerIds: true,
+          mangle: false
+        });
+      }
+      initializeTheme();
+      hydrateFromHash();
+      bindEvents();
+      syncEditorVisibility();
+      renderSidebar();
+      renderArticle();
+    }
+
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
